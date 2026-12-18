@@ -1,0 +1,236 @@
+
+/* ===== GLOBAL DESIGN ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(
+    135deg,
+    #ff0080,
+    #7928ca,
+    #007cf0,
+    #00dfd8,
+    #00c853,
+    #ffcc00
+  );
+  background-size: 400% 400%;
+  animation: rainbowMove 12s ease infinite;
+}
+
+@keyframes rainbowMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== MAIN APP ===== */
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  perspective: 1200px;
+}
+
+/* ===== 3D HEADING ===== */
+h1 {
+  color: white;
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 35px;
+  text-shadow:
+    2px 3px 0 #7928ca,
+    4px 6px 0 #512080,
+    0 12px 25px #00000060;
+  transform: translateZ(40px);
+  animation: floatHeading 3s ease-in-out infinite;
+}
+
+@keyframes floatHeading {
+  0%, 100% { transform: translateY(0) translateZ(40px); }
+  50% { transform: translateY(-10px) translateZ(40px); }
+}
+
+/* ===== 3D INPUT ===== */
+input {
+  width: 280px;
+  padding: 16px;
+  margin: 10px;
+  border: 3px solid white;
+  border-radius: 15px;
+  outline: none;
+  font-size: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 7px 0 #c5b4ed,
+    0 12px 20px #00000035;
+  transition: 0.3s ease;
+}
+
+input:focus {
+  transform: translateY(-4px);
+  box-shadow:
+    0 10px 0 #b69ce9,
+    0 15px 25px #00000040;
+}
+
+/* ===== 3D RAINBOW BUTTON ===== */
+button {
+  padding: 14px 26px;
+  margin: 8px;
+  border: none;
+  border-radius: 15px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+
+  background: linear-gradient(
+    90deg,
+    #ff0080,
+    #ff8c00,
+    #ffee00,
+    #00d084,
+    #00aaff,
+    #7928ca
+  );
+
+  background-size: 300% 300%;
+  animation: rainbowButton 5s ease infinite;
+
+  box-shadow:
+    0 7px 0 #52218b,
+    0 12px 25px #00000045;
+
+  transform: translateZ(20px);
+  transition: all 0.25s ease;
+}
+
+@keyframes rainbowButton {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+button:hover {
+  transform: translateY(-5px) translateZ(30px) scale(1.05);
+  box-shadow:
+    0 10px 0 #52218b,
+    0 18px 30px #00000055;
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #52218b;
+}
+
+/* ===== 3D TASK LIST ===== */
+ul {
+  list-style: none;
+  width: 100%;
+  max-width: 550px;
+  margin-top: 30px;
+  perspective: 1000px;
+}
+
+/* ===== 3D TASK CARDS ===== */
+li {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff, #f3e8ff);
+  color: #38205f;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 18px;
+  font-size: 17px;
+  font-weight: bold;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-top: 4px solid #ffffff;
+  border-left: 7px solid #ff4db8;
+
+  box-shadow:
+    0 8px 0 #b89ce4,
+    0 15px 25px #00000040;
+
+  transform-style: preserve-3d;
+  transition: all 0.35s ease;
+  animation: cardAppear 0.7s ease;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: rotateX(-20deg) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0);
+  }
+}
+
+li:hover {
+  transform:
+    rotateX(5deg)
+    rotateY(-3deg)
+    translateY(-8px)
+    translateZ(20px);
+
+  box-shadow:
+    0 12px 0 #a98bd9,
+    0 25px 35px #00000050;
+}
+
+/* Different rainbow borders */
+li:nth-child(2n) {
+  border-left-color: #00bfff;
+}
+
+li:nth-child(3n) {
+  border-left-color: #00c853;
+}
+
+/* Delete buttons */
+li button {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  box-shadow:
+    0 5px 0 #b52236,
+    0 8px 15px #00000030;
+  padding: 10px 15px;
+}
+
+/* ===== MOBILE DESIGN ===== */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 34px;
+  }
+
+  input {
+    width: 90%;
+  }
+
+  li {
+    font-size: 14px;
+    padding: 15px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
